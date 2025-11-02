@@ -1,33 +1,95 @@
+// app/(tabs)/_layout.tsx
+import { HapticTab } from '@/components/haptic-tab';
+import { Colors } from '@/constants/theme';
 import { Tabs } from 'expo-router';
 import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Platform, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Icon from 'react-native-vector-icons/Feather';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const insets = useSafeAreaInsets();
+
+  // ---- TAB BAR HEIGHT -------------------------------------------------
+  // 80 = 56 (icon+label) + 12 top + 12 bottom
+  // On Android we add the system nav height (insets.bottom)
+  const tabBarHeight = 80 + (Platform.OS === 'android' ? insets.bottom : 0);
+
+  // ---- TAB BAR STYLES -------------------------------------------------
+  const tabBarStyle = StyleSheet.flatten([
+    {
+      backgroundColor: Colors.dark,          // #090B02
+      // borderTopColor: '#4A4A4A',
+      // borderTopWidth: 1,
+      height: tabBarHeight,
+      paddingTop: 12,
+      borderRadius: 30,
+      // Android: push the bar above the system nav
+      paddingBottom: Platform.OS === 'android' ? insets.bottom : 30,
+    },
+  ]);
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarStyle,
+        tabBarLabelStyle: {
+          fontFamily: 'Sora_600SemiBold',
+          fontSize: 10,
+          marginTop: 4,
+        },
+        tabBarActiveTintColor: Colors.primary,   // #CEE540
+        tabBarInactiveTintColor: '#A0A0A0',
+      }}
+    >
+      {/* ---------- HOME ---------- */}
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) => <Icon name="home" size={24} color={color} />,
+          tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
+
+      {/* ---------- SWAP ---------- */}
       <Tabs.Screen
-        name="explore"
+        name="swap"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Swap',
+          tabBarIcon: ({ color }) => <Icon name="refresh-cw" size={24} color={color} />,
+          tabBarButton: (props) => <HapticTab {...props} />,
+        }}
+      />
+
+      {/* ---------- WALLETS ---------- */}
+      <Tabs.Screen
+        name="wallets"
+        options={{
+          title: 'Wallets',
+          tabBarIcon: ({ color }) => <Icon name="credit-card" size={24} color={color} />,
+          tabBarButton: (props) => <HapticTab {...props} />,
+        }}
+      />
+
+      {/* ---------- EARN ---------- */}
+      <Tabs.Screen
+        name="invest"
+        options={{
+          title: 'Earn',
+          tabBarIcon: ({ color }) => <Icon name="trending-up" size={24} color={color} />,
+          tabBarButton: (props) => <HapticTab {...props} />,
+        }}
+      />
+
+      {/* ---------- PROFILE ---------- */}
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color }) => <Icon name="user" size={24} color={color} />,
+          tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
     </Tabs>
