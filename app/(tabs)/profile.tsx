@@ -1,9 +1,9 @@
 // app/(tabs)/profile.tsx
 import { Sora_400Regular, Sora_600SemiBold, Sora_700Bold, useFonts } from '@expo-google-fonts/sora';
+import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import React from 'react';
 import {
-  Image,
   Linking,
   ScrollView,
   StyleSheet,
@@ -11,8 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/Feather';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const ProfileScreen = ({ navigation }) => {
   let [fontsLoaded] = useFonts({
@@ -29,7 +28,6 @@ const ProfileScreen = ({ navigation }) => {
     name: 'John Doe',
     email: 'john.doe@reno.app',
     kyc: 'Verified', // or "Pending"
-    avatar: 'https://placehold.co/80x80/090B02/CEE540?text=JD',
   };
 
   const menuItems = [
@@ -73,8 +71,7 @@ const ProfileScreen = ({ navigation }) => {
   ];
 
   return (
-    <SafeAreaProvider>
-      <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
         <ScrollView showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View style={styles.header}>
@@ -84,17 +81,19 @@ const ProfileScreen = ({ navigation }) => {
 
           {/* User Card */}
           <View style={styles.userCard}>
-            <Image source={{ uri: user.avatar }} style={styles.avatar} />
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>JD</Text>
+            </View>
             <View style={styles.userInfo}>
               <Text style={styles.userName}>{user.name}</Text>
               <Text style={styles.userEmail}>{user.email}</Text>
               <View style={styles.kycBadge}>
-                <Icon name="check-circle" size={14} color="#090B02" />
+                <Feather name="check-circle" size={14} color="#090B02" />
                 <Text style={styles.kycText}>{user.kyc}</Text>
               </View>
             </View>
             <TouchableOpacity style={styles.editBtn}>
-              <Icon name="edit-2" size={18} color="#CEE540" />
+              <Feather name="edit-2" size={18} color="#e3c82e" />
             </TouchableOpacity>
           </View>
 
@@ -111,7 +110,7 @@ const ProfileScreen = ({ navigation }) => {
                 activeOpacity={0.8}
               >
                 <View style={styles.menuLeft}>
-                  <Icon name={item.icon} size={20} color={item.danger ? '#FF3B30' : '#CEE540'} />
+                  <Feather name={item.icon} size={20} color={item.danger ? '#FF3B30' : '#e3c82e'} />
                   <Text style={[styles.menuTitle, item.danger && styles.dangerText]}>
                     {item.title}
                   </Text>
@@ -130,7 +129,7 @@ const ProfileScreen = ({ navigation }) => {
                       </Text>
                     </View>
                   )}
-                  <Icon name="chevron-right" size={20} color="#A0A0A0" />
+                  <Feather name="chevron-right" size={20} color="#A0A0A0" />
                 </View>
               </TouchableOpacity>
             ))}
@@ -142,7 +141,6 @@ const ProfileScreen = ({ navigation }) => {
           <View style={{ height: 100 }} />
         </ScrollView>
       </View>
-    </SafeAreaProvider>
   );
 };
 
@@ -180,6 +178,14 @@ const styles = StyleSheet.create({
     height: 80,
     borderRadius: 40,
     marginRight: 16,
+    backgroundColor: '#e3c82e',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  avatarText: {
+    fontSize: 32,
+    fontFamily: 'Sora_700Bold',
+    color: '#090B02',
   },
   userInfo: {
     flex: 1,
@@ -198,7 +204,7 @@ const styles = StyleSheet.create({
   kycBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#CEE540',
+    backgroundColor: '#e3c82e',
     alignSelf: 'flex-start',
     paddingHorizontal: 8,
     paddingVertical: 4,
@@ -252,7 +258,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   verifiedBadge: {
-    backgroundColor: '#CEE540',
+    backgroundColor: '#e3c82e',
   },
   pendingBadge: {
     backgroundColor: '#FFBD00',

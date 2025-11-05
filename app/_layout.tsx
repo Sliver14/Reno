@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 export const unstable_settings = {
@@ -14,13 +15,9 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      {/* <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" /> */}
-      <SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <SafeAreaProvider>
       {/* All screens are part of one Stack */}
       <Stack screenOptions={{ headerShown: false }}>
         {/* 1. Splash – first screen */}
@@ -29,16 +26,17 @@ export default function RootLayout() {
         {/* 2. Onboarding */}
         <Stack.Screen name="onboarding" />
 
-        {/* 3. Auth */}
+        {/* 3. Auth */} 
         <Stack.Screen name="signin" />
         <Stack.Screen name="signup" />
         <Stack.Screen name="forgot-password" />
 
         {/* 4. Main app – the tab navigator */}
         <Stack.Screen name="(tabs)" />
-      </Stack>
-      <StatusBar style="auto" />
-    </SafeAreaProvider>
-    </ThemeProvider>
+        </Stack>
+        <StatusBar style="auto" />
+      </SafeAreaProvider>
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }

@@ -1,5 +1,6 @@
 // app/(tabs)/swap.tsx
 import { Sora_400Regular, Sora_600SemiBold, Sora_700Bold, useFonts } from '@expo-google-fonts/sora';
+import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import React, { useEffect, useState } from 'react';
 import {
@@ -12,8 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/Feather';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const MOCK_RATES = {
   BTC: { price: 68420.00, symbol: 'BTC' },
@@ -70,8 +70,7 @@ const SwapScreen = () => {
   const assets = ['NGN', 'BTC', 'ETH'];
 
   return (
-    <SafeAreaProvider>
-      <KeyboardAvoidingView
+    <KeyboardAvoidingView
         style={[styles.container, { paddingTop: insets.top }]}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
@@ -95,14 +94,14 @@ const SwapScreen = () => {
               />
               <TouchableOpacity style={styles.assetSelector}>
                 <Text style={styles.assetText}>{fromAsset}</Text>
-                <Icon name="chevron-down" size={16} color="#FDFDFD" />
+                <Feather name="chevron-down" size={16} color="#FDFDFD" />
               </TouchableOpacity>
             </View>
           </View>
 
           {/* Swap Button */}
           <TouchableOpacity style={styles.swapButton} onPress={handleSwap}>
-            <Icon name="refresh-cw" size={20} color="#090B02" />
+            <Feather name="refresh-cw" size={20} color="#090B02" />
           </TouchableOpacity>
 
           {/* To */}
@@ -111,14 +110,14 @@ const SwapScreen = () => {
             <View style={styles.inputRow}>
               <View style={styles.amountOutput}>
                 {loading ? (
-                  <ActivityIndicator size="small" color="#CEE540" />
+                  <ActivityIndicator size="small" color="#e3c82e" />
                 ) : (
                   <Text style={styles.amountText}>{toAmount || '0.00'}</Text>
                 )}
               </View>
               <TouchableOpacity style={styles.assetSelector}>
                 <Text style={styles.assetText}>{toAsset}</Text>
-                <Icon name="chevron-down" size={16} color="#FDFDFD" />
+                <Feather name="chevron-down" size={16} color="#FDFDFD" />
               </TouchableOpacity>
             </View>
           </View>
@@ -150,7 +149,6 @@ const SwapScreen = () => {
 
         <View style={{ height: 100 }} />
       </KeyboardAvoidingView>
-    </SafeAreaProvider>
   );
 };
 
@@ -227,7 +225,7 @@ const styles = StyleSheet.create({
   },
   swapButton: {
     alignSelf: 'center',
-    backgroundColor: '#CEE540',
+    backgroundColor: '#e3c82e',
     width: 40,
     height: 40,
     borderRadius: 20,
@@ -248,7 +246,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   actionButton: {
-    backgroundColor: '#CEE540',
+    backgroundColor: '#e3c82e',
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',

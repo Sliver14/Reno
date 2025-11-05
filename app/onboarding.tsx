@@ -1,18 +1,18 @@
 // app/onboarding.tsx
 import { Sora_400Regular, Sora_600SemiBold, Sora_700Bold, useFonts } from '@expo-google-fonts/sora';
+import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import {
-    Dimensions,
-    Image,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
-import Icon from 'react-native-vector-icons/Feather';
 
 const { width } = Dimensions.get('window');
 
@@ -20,19 +20,20 @@ const slides = [
   {
     title: 'Instant Crypto Swap. Zero Delay.',
     subtitle: 'Swap NGN to BTC, ETH in seconds.',
-    image: 'https://placehold.co/300x300/090B02/CEE540?text=Swap',
+    image: 'https://images.unsplash.com/photo-1621508036316-2f20ecb364ab?auto=format&fit=crop&w=600&q=80',
   },
   {
     title: 'Simplifying crypto payments for Africa.',
     subtitle: 'Pay bills, airtime, data with crypto.',
-    image: 'https://placehold.co/300x300/090B02/FFBD00?text=Pay',
+    image: 'https://images.unsplash.com/photo-1620325867502-221cfb5faa5f?auto=format&fit=crop&w=600&q=80',
   },
   {
     title: 'Earn High-Yield on Your Savings',
     subtitle: 'Up to 12% APY on NGN & crypto.',
-    image: 'https://placehold.co/300x300/F7931A/FFFFFF?text=Earn',
+    image: 'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=600&q=80',
   },
 ];
+
 
 export default function OnboardingScreen() {
   const [fontsLoaded] = useFonts({ Sora_700Bold, Sora_600SemiBold, Sora_400Regular });
@@ -88,7 +89,7 @@ export default function OnboardingScreen() {
           <Text style={styles.nextText}>
             {currentIndex === slides.length - 1 ? 'Get Started' : 'Next'}
           </Text>
-          <Icon name="arrow-right" size={20} color="#090B02" />
+          <Feather name="arrow-right" size={20} color="#090B02" />
         </TouchableOpacity>
       </View>
     </View>
@@ -104,7 +105,7 @@ const styles = StyleSheet.create({
   footer: { position: 'absolute', bottom: 60, left: 0, right: 0, alignItems: 'center' },
   dots: { flexDirection: 'row', marginBottom: 24 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#4A4A4A', marginHorizontal: 4 },
-  activeDot: { backgroundColor: '#CEE540', width: 24 },
-  nextBtn: { backgroundColor: '#CEE540', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 24, paddingVertical: 14, borderRadius: 12, gap: 8 },
+  activeDot: { backgroundColor: '#e3c82e', width: 24 },
+  nextBtn: { backgroundColor: '#e3c82e', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 24, paddingVertical: 14, borderRadius: 12, gap: 8 },
   nextText: { fontSize: 16, fontFamily: 'Sora_700Bold', color: '#090B02' },
 });

@@ -1,17 +1,16 @@
 // app/(tabs)/wallets.tsx
 import { Sora_400Regular, Sora_600SemiBold, Sora_700Bold, useFonts } from '@expo-google-fonts/sora';
+import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import React from 'react';
 import {
-  Image,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View
 } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/Feather';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const WalletsScreen = ({ navigation }) => {
   let [fontsLoaded] = useFonts({
@@ -29,7 +28,8 @@ const WalletsScreen = ({ navigation }) => {
       name: 'Naira Wallet',
       symbol: 'NGN',
       balance: 125000.00,
-      icon: 'https://placehold.co/48x48/090B02/CEE540?text=NGN',
+      iconName: 'dollar-sign',
+      iconColor: '#e3c82e',
       deposit: true,
       withdraw: true,
     },
@@ -38,7 +38,8 @@ const WalletsScreen = ({ navigation }) => {
       symbol: 'BTC',
       balance: 0.00215,
       usd: 147.09,
-      icon: 'https://placehold.co/48x48/F7931A/FFFFFF?text=B',
+      iconName: 'circle',
+      iconColor: '#F7931A',
       deposit: true,
       withdraw: true,
     },
@@ -47,7 +48,8 @@ const WalletsScreen = ({ navigation }) => {
       symbol: 'ETH',
       balance: 0.085,
       usd: 290.70,
-      icon: 'https://placehold.co/48x48/627EEA/FFFFFF?text=E',
+      iconName: 'circle',
+      iconColor: '#627EEA',
       deposit: true,
       withdraw: true,
     },
@@ -59,8 +61,7 @@ const WalletsScreen = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaProvider>
-      <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
         <ScrollView showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View style={styles.header}>
@@ -73,7 +74,9 @@ const WalletsScreen = ({ navigation }) => {
             {wallets.map((wallet, i) => (
               <View key={i} style={styles.walletCard}>
                 <View style={styles.walletInfo}>
-                  <Image source={{ uri: wallet.icon }} style={styles.walletIcon} />
+                  <View style={[styles.walletIcon, { backgroundColor: wallet.iconColor }]}>
+                    <Feather name={wallet.iconName} size={24} color="#FFFFFF" />
+                  </View>
                   <View>
                     <Text style={styles.walletName}>{wallet.name}</Text>
                     <Text style={styles.walletSymbol}>{wallet.symbol}</Text>
@@ -98,7 +101,7 @@ const WalletsScreen = ({ navigation }) => {
                       style={styles.actionBtn}
                       onPress={() => handleAction('deposit', wallet.symbol)}
                     >
-                      <Icon name="arrow-down-left" size={16} color="#CEE540" />
+                      <Feather name="arrow-down-left" size={16} color="#e3c82e" />
                       <Text style={styles.actionText}>Deposit</Text>
                     </TouchableOpacity>
                   )}
@@ -107,7 +110,7 @@ const WalletsScreen = ({ navigation }) => {
                       style={styles.actionBtn}
                       onPress={() => handleAction('withdraw', wallet.symbol)}
                     >
-                      <Icon name="arrow-up-right" size={16} color="#CEE540" />
+                      <Feather name="arrow-up-right" size={16} color="#e3c82e" />
                       <Text style={styles.actionText}>Withdraw</Text>
                     </TouchableOpacity>
                   )}
@@ -118,14 +121,13 @@ const WalletsScreen = ({ navigation }) => {
 
           {/* Add Wallet */}
           <TouchableOpacity style={styles.addWalletBtn}>
-            <Icon name="plus" size={20} color="#CEE540" />
+            <Feather name="plus" size={20} color="#e3c82e" />
             <Text style={styles.addWalletText}>Add New Wallet</Text>
           </TouchableOpacity>
 
           <View style={{ height: 100 }} />
         </ScrollView>
       </View>
-    </SafeAreaProvider>
   );
 };
 
@@ -170,6 +172,8 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 24,
     marginRight: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   walletName: {
     fontSize: 16,
@@ -211,7 +215,7 @@ const styles = StyleSheet.create({
   actionText: {
     fontSize: 12,
     fontFamily: 'Sora_600SemiBold',
-    color: '#CEE540',
+    color: '#e3c82e',
   },
   addWalletBtn: {
     flexDirection: 'row',
@@ -228,7 +232,7 @@ const styles = StyleSheet.create({
   addWalletText: {
     fontSize: 14,
     fontFamily: 'Sora_600SemiBold',
-    color: '#CEE540',
+    color: '#e3c82e',
   },
 });
 

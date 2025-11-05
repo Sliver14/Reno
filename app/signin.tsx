@@ -1,19 +1,19 @@
 // app/signin.tsx
 import { Sora_400Regular, Sora_600SemiBold, Sora_700Bold, useFonts } from '@expo-google-fonts/sora';
+import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import {
-    KeyboardAvoidingView,
-    Platform,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/Feather';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function SignInScreen() {
   const [fontsLoaded] = useFonts({ Sora_700Bold, Sora_600SemiBold, Sora_400Regular });
@@ -30,8 +30,7 @@ export default function SignInScreen() {
   };
 
   return (
-    <SafeAreaProvider>
-      <KeyboardAvoidingView
+    <KeyboardAvoidingView
         style={[styles.container, { paddingTop: insets.top }]}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
@@ -60,7 +59,8 @@ export default function SignInScreen() {
           />
 
           <TouchableOpacity style={styles.forgot}>
-            <Text style={styles.forgotText}>Forgot Password?</Text>
+            <Text style={styles.forgotText} onPress={() => router.push('/forgot-password')}
+            >Forgot Password?</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.signInBtn} onPress={handleSignIn}>
@@ -75,20 +75,19 @@ export default function SignInScreen() {
         </View>
 
         <TouchableOpacity style={styles.googleBtn}>
-          <Icon name="google" size={20} color="#FDFDFD" />
+          <Feather name="chrome" size={20} color="#FDFDFD" />
           <Text style={styles.googleText}>Continue with Google</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.appleBtn}>
-          <Icon name="apple" size={20} color="#FDFDFD" />
+          <Feather name="smartphone" size={20} color="#FDFDFD" />
           <Text style={styles.appleText}>Continue with Apple</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.signupLink} onPress={() => router.push('/signup')}>
-          <Text style={styles.signupText}>Don't have an account? <Text style={{ color: '#CEE540' }}>Sign Up</Text></Text>
+          <Text style={styles.signupText}>Don't have an account? <Text style={{ color: '#e3c82e' }}>Sign Up</Text></Text>
         </TouchableOpacity>
       </KeyboardAvoidingView>
-    </SafeAreaProvider>
   );
 }
 
@@ -107,8 +106,8 @@ const styles = StyleSheet.create({
     color: '#FDFDFD',
   },
   forgot: { alignSelf: 'flex-end' },
-  forgotText: { color: '#CEE540', fontFamily: 'Sora_600SemiBold', fontSize: 14 },
-  signInBtn: { backgroundColor: '#CEE540', padding: 16, borderRadius: 12, alignItems: 'center' },
+  forgotText: { color: '#e3c82e', fontFamily: 'Sora_600SemiBold', fontSize: 14 },
+  signInBtn: { backgroundColor: '#e3c82e', padding: 16, borderRadius: 12, alignItems: 'center' },
   signInText: { fontSize: 16, fontFamily: 'Sora_700Bold', color: '#090B02' },
   divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 24 },
   line: { flex: 1, height: 1, backgroundColor: '#4A4A4A' },

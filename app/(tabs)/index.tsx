@@ -2,17 +2,16 @@
 import { Sora_400Regular, Sora_600SemiBold, Sora_700Bold, useFonts } from '@expo-google-fonts/sora';
 import React from 'react';
 import {
-  Image,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context'; // Fixed deprecation
+import { useSafeAreaInsets } from 'react-native-safe-area-context'; // Fixed deprecation
 
-// CORRECT: Import from react-native-vector-icons/Feather
-import Icon from 'react-native-vector-icons/Feather';
+// Use Expo Vector Icons instead
+import { Feather } from '@expo/vector-icons';
 
 const HomeScreen = ({ navigation }) => {
   let [fontsLoaded] = useFonts({
@@ -27,9 +26,9 @@ const HomeScreen = ({ navigation }) => {
 
   const totalBalance = 0.00;
   const assets = [
-    { name: 'Naira', symbol: 'NGN', balance: 0.00, icon: 'https://placehold.co/40x40/090B02/CEE540?text=NGN' },
-    { name: 'Bitcoin', symbol: 'BTC', balance: 0.0000, icon: 'https://placehold.co/40x40/F7931A/FFFFFF?text=B' },
-    { name: 'Ethereum', symbol: 'ETH', balance: 0.0000, icon: 'https://placehold.co/40x40/627EEA/FFFFFF?text=E' },
+    { name: 'Naira', symbol: 'NGN', balance: 0.00, iconName: 'dollar-sign', iconColor: '#e3c82e' },
+    { name: 'Bitcoin', symbol: 'BTC', balance: 0.0000, iconName: 'circle', iconColor: '#F7931A' },
+    { name: 'Ethereum', symbol: 'ETH', balance: 0.0000, iconName: 'circle', iconColor: '#627EEA' },
   ];
 
   const quickActions = [
@@ -39,8 +38,7 @@ const HomeScreen = ({ navigation }) => {
   ];
 
   return (
-    <SafeAreaProvider>
-      <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
         <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
           {/* Header */}
           <View style={styles.header}>
@@ -57,7 +55,7 @@ const HomeScreen = ({ navigation }) => {
           <View style={styles.actionsGrid}>
             {quickActions.map((action, i) => (
               <TouchableOpacity key={i} style={styles.actionCard} onPress={action.onPress}>
-                <Icon name={action.name} size={24} color="#CEE540" />
+                <Feather name={action.name} size={24} color="#e3c82e" />
                 <Text style={styles.actionLabel}>{action.label}</Text>
               </TouchableOpacity>
             ))}
@@ -69,7 +67,9 @@ const HomeScreen = ({ navigation }) => {
             {assets.map((asset, i) => (
               <View key={i} style={styles.assetRow}>
                 <View style={styles.assetInfo}>
-                  <Image source={{ uri: asset.icon }} style={styles.assetIcon} />
+                  <View style={[styles.assetIcon, { backgroundColor: asset.iconColor }]}>
+                    <Feather name={asset.iconName} size={20} color="#FFFFFF" />
+                  </View>
                   <View>
                     <Text style={styles.assetName}>{asset.name}</Text>
                     <Text style={styles.assetSymbol}>{asset.symbol}</Text>
@@ -91,7 +91,6 @@ const HomeScreen = ({ navigation }) => {
         {/* Bottom Navigation (handled by Tabs, but if custom: */}
         {/* ... */}
       </View>
-    </SafeAreaProvider>
   );
 };
 
@@ -110,7 +109,7 @@ const styles = StyleSheet.create({
   assetsContainer: { paddingHorizontal: 24, paddingBottom: 100 },
   assetRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#1E1E1E', padding: 16, borderRadius: 12, marginBottom: 12 },
   assetInfo: { flexDirection: 'row', alignItems: 'center' },
-  assetIcon: { width: 40, height: 40, borderRadius: 20, marginRight: 12 },
+  assetIcon: { width: 40, height: 40, borderRadius: 20, marginRight: 12, justifyContent: 'center', alignItems: 'center' },
   assetName: { fontSize: 16, color: '#FDFDFD', fontFamily: 'Sora_600SemiBold' },
   assetSymbol: { fontSize: 12, color: '#A0A0A0', fontFamily: 'Sora_400Regular' },
   assetBalance: { alignItems: 'flex-end' },

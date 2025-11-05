@@ -1,17 +1,16 @@
 // app/(tabs)/invest.tsx
 import { Sora_400Regular, Sora_600SemiBold, Sora_700Bold, useFonts } from '@expo-google-fonts/sora';
+import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import React from 'react';
 import {
-  Image,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View
 } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/Feather';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const EarnScreen = ({ navigation }) => {
   let [fontsLoaded] = useFonts({
@@ -31,8 +30,8 @@ const EarnScreen = ({ navigation }) => {
       subtitle: 'Lock funds for 30–365 days',
       apy: '12%',
       min: '₦10,000',
-      icon: 'https://placehold.co/56x56/090B02/CEE540?text=FS',
-      color: '#CEE540',
+      iconName: 'lock',
+      color: '#e3c82e',
     },
     {
       id: 2,
@@ -40,7 +39,7 @@ const EarnScreen = ({ navigation }) => {
       subtitle: 'Earn daily, withdraw anytime',
       apy: '8%',
       min: '₦1,000',
-      icon: 'https://placehold.co/56x56/090B02/FFBD00?text=FX',
+      iconName: 'zap',
       color: '#FFBD00',
     },
     {
@@ -49,7 +48,7 @@ const EarnScreen = ({ navigation }) => {
       subtitle: 'Stake BTC/ETH, earn rewards',
       apy: '6%',
       min: '0.001 BTC',
-      icon: 'https://placehold.co/56x56/F7931A/FFFFFF?text=ST',
+      iconName: 'trending-up',
       color: '#F7931A',
     },
   ];
@@ -63,8 +62,7 @@ const EarnScreen = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaProvider>
-      <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
         <ScrollView showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View style={styles.header}>
@@ -95,7 +93,9 @@ const EarnScreen = ({ navigation }) => {
                 activeOpacity={0.8}
               >
                 <View style={styles.planHeader}>
-                  <Image source={{ uri: plan.icon }} style={styles.planIcon} />
+                  <View style={[styles.planIcon, { backgroundColor: plan.color }]}>
+                    <Feather name={plan.iconName} size={28} color="#090B02" />
+                  </View>
                   <View>
                     <Text style={styles.planTitle}>{plan.title}</Text>
                     <Text style={styles.planSubtitle}>{plan.subtitle}</Text>
@@ -116,7 +116,7 @@ const EarnScreen = ({ navigation }) => {
 
                 <View style={[styles.startButton, { backgroundColor: plan.color }]}>
                   <Text style={styles.startButtonText}>Start Earning</Text>
-                  <Icon name="arrow-right" size={16} color="#090B02" />
+                  <Feather name="arrow-right" size={16} color="#090B02" />
                 </View>
               </TouchableOpacity>
             ))}
@@ -124,18 +124,17 @@ const EarnScreen = ({ navigation }) => {
 
           {/* Referral */}
           <TouchableOpacity style={styles.referralCard}>
-            <Icon name="gift" size={32} color="#CEE540" />
+            <Feather name="gift" size={32} color="#e3c82e" />
             <View style={styles.referralText}>
               <Text style={styles.referralTitle}>Invite & Earn</Text>
               <Text style={styles.referralSubtitle}>Get ₦500 per friend</Text>
             </View>
-            <Icon name="chevron-right" size={20} color="#A0A0A0" />
+            <Feather name="chevron-right" size={20} color="#A0A0A0" />
           </TouchableOpacity>
 
           <View style={{ height: 100 }} />
         </ScrollView>
       </View>
-    </SafeAreaProvider>
   );
 };
 
@@ -209,6 +208,8 @@ const styles = StyleSheet.create({
     height: 56,
     borderRadius: 28,
     marginRight: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   planTitle: {
     fontSize: 16,
@@ -233,7 +234,7 @@ const styles = StyleSheet.create({
   apyValue: {
     fontSize: 18,
     fontFamily: 'Sora_700Bold',
-    color: '#CEE540',
+    color: '#e3c82e',
   },
   divider: {
     width: 1,

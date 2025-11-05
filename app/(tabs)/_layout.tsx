@@ -1,11 +1,11 @@
 // app/(tabs)/_layout.tsx
-import { HapticTab } from '@/components/haptic-tab';
+// import { HapticTab } from '@/components/haptic-tab';
 import { Colors } from '@/constants/theme';
+import { Feather } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { Platform, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/Feather';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
@@ -19,11 +19,11 @@ export default function TabLayout() {
   const tabBarStyle = StyleSheet.flatten([
     {
       backgroundColor: Colors.dark,          // #090B02
-      // borderTopColor: '#4A4A4A',
-      // borderTopWidth: 1,
+      borderTopColor: '#4A4A4A',
+      borderTopWidth: 1,
       height: tabBarHeight,
       paddingTop: 12,
-      borderRadius: 30,
+      // borderRadius: 30,
       // Android: push the bar above the system nav
       paddingBottom: Platform.OS === 'android' ? insets.bottom : 30,
     },
@@ -39,7 +39,7 @@ export default function TabLayout() {
           fontSize: 10,
           marginTop: 4,
         },
-        tabBarActiveTintColor: Colors.primary,   // #CEE540
+        tabBarActiveTintColor: Colors.primary,   // #e3c82e
         tabBarInactiveTintColor: '#A0A0A0',
       }}
     >
@@ -48,8 +48,8 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <Icon name="home" size={24} color={color} />,
-          tabBarButton: (props) => <HapticTab {...props} />,
+          tabBarIcon: ({ color }) => <Feather name="home" size={24} color={color} />,
+          // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
 
@@ -58,8 +58,8 @@ export default function TabLayout() {
         name="swap"
         options={{
           title: 'Swap',
-          tabBarIcon: ({ color }) => <Icon name="refresh-cw" size={24} color={color} />,
-          tabBarButton: (props) => <HapticTab {...props} />,
+          tabBarIcon: ({ color }) => <Feather name="refresh-cw" size={24} color={color} />,
+          // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
 
@@ -68,8 +68,8 @@ export default function TabLayout() {
         name="wallets"
         options={{
           title: 'Wallets',
-          tabBarIcon: ({ color }) => <Icon name="credit-card" size={24} color={color} />,
-          tabBarButton: (props) => <HapticTab {...props} />,
+          tabBarIcon: ({ color }) => <Feather name="credit-card" size={24} color={color} />,
+          // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
 
@@ -78,8 +78,8 @@ export default function TabLayout() {
         name="invest"
         options={{
           title: 'Earn',
-          tabBarIcon: ({ color }) => <Icon name="trending-up" size={24} color={color} />,
-          tabBarButton: (props) => <HapticTab {...props} />,
+          tabBarIcon: ({ color }) => <Feather name="trending-up" size={24} color={color} />,
+          // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
 
@@ -88,8 +88,8 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: ({ color }) => <Icon name="user" size={24} color={color} />,
-          tabBarButton: (props) => <HapticTab {...props} />,
+          tabBarIcon: ({ color }) => <Feather name="user" size={24} color={color} />,
+          // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
     </Tabs>
