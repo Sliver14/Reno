@@ -1,7 +1,8 @@
 // app/(tabs)/_layout.tsx
 // import { HapticTab } from '@/components/haptic-tab';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
-import { Feather } from '@expo/vector-icons';
+import { Sora_600SemiBold, useFonts } from '@expo-google-fonts/sora';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { Platform, StyleSheet } from 'react-native';
@@ -9,6 +10,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
+
+  const [fontsLoaded] = useFonts({
+    Sora_600SemiBold,
+  });
+
+  if (!fontsLoaded) return null;
 
   // ---- TAB BAR HEIGHT -------------------------------------------------
   // 80 = 56 (icon+label) + 12 top + 12 bottom
@@ -34,6 +41,7 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle,
+        tabBarAllowFontScaling: false,
         tabBarLabelStyle: {
           fontFamily: 'Sora_600SemiBold',
           fontSize: 10,
@@ -48,7 +56,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <Feather name="home" size={24} color={color} />,
+          tabBarIcon: ({ color }) => <IconSymbol name="house.fill" size={24} color={color} />,
           // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
@@ -58,7 +66,7 @@ export default function TabLayout() {
         name="swap"
         options={{
           title: 'Swap',
-          tabBarIcon: ({ color }) => <Feather name="refresh-cw" size={24} color={color} />,
+          tabBarIcon: ({ color }) => <IconSymbol name="refresh.circle.fill" size={24} color={color} />,
           // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
@@ -68,7 +76,7 @@ export default function TabLayout() {
         name="wallets"
         options={{
           title: 'Wallets',
-          tabBarIcon: ({ color }) => <Feather name="credit-card" size={24} color={color} />,
+          tabBarIcon: ({ color }) => <IconSymbol name="creditcard.fill" size={24} color={color} />,
           // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
@@ -78,7 +86,7 @@ export default function TabLayout() {
         name="invest"
         options={{
           title: 'Earn',
-          tabBarIcon: ({ color }) => <Feather name="trending-up" size={24} color={color} />,
+          tabBarIcon: ({ color }) => <IconSymbol name="chart.line.uptrend.xyaxis" size={24} color={color} />,
           // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />
@@ -88,7 +96,7 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: ({ color }) => <Feather name="user" size={24} color={color} />,
+          tabBarIcon: ({ color }) => <IconSymbol name="person.fill" size={24} color={color} />,
           // tabBarButton: (props) => <HapticTab {...props} />,
         }}
       />

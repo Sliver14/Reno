@@ -13,7 +13,7 @@ import {
   View
 } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/Feather';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 
 export default function SignUpScreen() {
   const [fontsLoaded] = useFonts({ Sora_700Bold, Sora_600SemiBold, Sora_400Regular });
@@ -100,12 +100,12 @@ export default function SignUpScreen() {
         </View>
 
         <TouchableOpacity style={styles.googleBtn}>
-          <Icon name="google" size={20} color="#FDFDFD" />
+          <IconSymbol name="google" size={20} color="#FDFDFD" />
           <Text style={styles.googleText}>Continue with Google</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.appleBtn}>
-          <Icon name="apple" size={20} color="#FDFDFD" />
+          <IconSymbol name="apple" size={20} color="#FDFDFD" />
           <Text style={styles.appleText}>Continue with Apple</Text>
         </TouchableOpacity>
 

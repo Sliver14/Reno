@@ -1,6 +1,6 @@
 // app/signin.tsx
 import { Sora_400Regular, Sora_600SemiBold, Sora_700Bold, useFonts } from '@expo-google-fonts/sora';
-import { Feather } from '@expo/vector-icons';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import React from 'react';
@@ -75,12 +75,12 @@ export default function SignInScreen() {
         </View>
 
         <TouchableOpacity style={styles.googleBtn}>
-          <Feather name="chrome" size={20} color="#FDFDFD" />
+          <IconSymbol name="google" size={20} color="#FDFDFD" />
           <Text style={styles.googleText}>Continue with Google</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.appleBtn}>
-          <Feather name="smartphone" size={20} color="#FDFDFD" />
+          <IconSymbol name="apple" size={20} color="#FDFDFD" />
           <Text style={styles.appleText}>Continue with Apple</Text>
         </TouchableOpacity>
 

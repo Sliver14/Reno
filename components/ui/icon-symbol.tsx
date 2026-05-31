@@ -18,6 +18,12 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  'refresh.circle.fill': 'refresh',
+  'creditcard.fill': 'credit-card',
+  'chart.line.uptrend.xyaxis': 'trending-up',
+  'person.fill': 'person',
+  'google': 'google',
+  'apple': 'apple',
 } as IconMapping;
 
 /**
